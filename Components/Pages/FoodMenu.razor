@@ -1,0 +1,24 @@
+﻿@page "/foodmenu"
+@using Workshop8.Models
+
+<h3>Food Menu</h3>
+
+<div class="products-container d-flex flex-wrap">
+    @foreach (var item in foodItems)
+    {
+        <ItemCard Name="@item.Name"
+                  Ingredients="@item.Ingredients"
+                  Price="@item.Price" />
+    }
+</div>
+
+@code {
+    List<Item> foodItems = new List<Item>
+    {
+        new Item { Name = "Chicken Chow Mein", Ingredients = "Noodles, Chicken, Vegetables, Soy Sauce", Price = 320 },
+        new Item { Name = "Veg Fried Rice", Ingredients = "Rice, Carrot, Beans, Soy Sauce", Price = 280 },
+        new Item { Name = "Grilled Chicken Burger", Ingredients = "Chicken Patty, Bun, Lettuce, Sauce", Price = 450 },
+        new Item { Name = "Mushroom Pasta", Ingredients = "Pasta, Mushroom, Cream, Garlic", Price = 390 },
+        new Item { Name = "Strawberry Ice Cream", Ingredients = "Milk, Strawberry, Sugar, Cream", Price = 220 }
+    };
+}

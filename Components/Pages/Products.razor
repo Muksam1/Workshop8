@@ -1,0 +1,24 @@
+﻿@page "/products"
+@using Workshop8.Components.Layout
+@using Workshop8.Models
+
+<h3>Products List</h3>
+
+<div class="products-container d-flex flex-wrap">
+    @foreach (var item in products)
+    {
+        <ProductCard Product="item" />
+    }
+</div>
+
+@code {
+        List<Product> products = new List<Product>
+    {
+        new Product { Id = 1, Name = "Ultra Laptop", Price = 120000, LikesCount = 320, ImageUrl = "https://images.unsplash.com/photo-1517336714731-489689fd1ca8" },
+        new Product { Id = 2, Name = "5G Android Phone", Price = 80000, LikesCount = 450, ImageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" },
+        new Product { Id = 3, Name = "Bluetooth EarBuds", Price = 15000, LikesCount = 200, ImageUrl = "https://images.unsplash.com/photo-1590658268037-6bf12165a8df" },
+        new Product { Id = 4, Name = "Fitness Smart Band", Price = 25000, LikesCount = 180, ImageUrl = "https://images.unsplash.com/photo-1557935728-e6d1eaabe558"},
+        new Product { Id = 5, Name = "Android Tablet", Price = 60000, LikesCount = 130, ImageUrl = "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04" },
+}
+;
+}
